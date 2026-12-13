@@ -141,6 +141,17 @@ input.sx{width:100%;font-family:inherit;font-size:15px;padding:10px 13px;border:
 .tile{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:13px 15px}
 .tile b{display:block;font-family:var(--display);font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
 .tile span{font-size:11.5px;color:var(--ink-3)}
+.qa{margin-top:10px;border-top:1px solid var(--rule-2)}
+.qarow{display:grid;grid-template-columns:7.2em 1fr 8.6em;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--rule-2);align-items:start}
+.qarow .q1{font-weight:700;font-size:12.5px;color:var(--ink)}
+.qarow .q2{font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.qarow .q3{font-size:11.5px;color:var(--accent);text-align:right;font-weight:700}
+@media (max-width:620px){.qarow{grid-template-columns:1fr;gap:2px}.qarow .q3{text-align:left}}
+dl.kv2{display:grid;grid-template-columns:7.4em 1fr;gap:7px 14px;font-size:13.5px;margin:0}
+dl.kv2 dt{color:var(--ink-3);font-size:12px;font-weight:700}
+dl.kv2 dd{margin:0;color:var(--ink-2);line-height:1.8}
+@media (max-width:560px){dl.kv2{grid-template-columns:1fr;gap:1px 0}dl.kv2 dd{margin-bottom:8px}}
+.card u{text-decoration:none;border-bottom:2px solid var(--accent-soft);font-weight:700;color:var(--ink)}
 @media (max-width:560px){ main{padding:18px 14px 90px} .top{padding-left:14px;padding-right:14px} }
 </style>
 </head>
@@ -187,7 +198,7 @@ document.getElementById('theme').onclick=function(){
   try{ localStorage.setItem(KEY+':th',nx); }catch(e){}
 };
 
-var TABS=[['home','ホーム'],['drill','ドリル'],['map','出題マップ'],['freq','頻出分析'],['kj','記述式'],['pred','令和9年度 予想'],['find','検索']];
+var TABS=[['home','ホーム'],['drill','ドリル'],['map','出題マップ'],['freq','頻出分析'],['kj','記述式'],['tai','対策の定石'],['pred','令和9年度 予想'],['find','検索']];
 var tab='home';
 var nav=document.getElementById('nav');
 TABS.forEach(function(t){
@@ -358,6 +369,115 @@ function predView(){
   w.appendChild(el('<div class="card"><p style="margin:0">選択科目の免除は「<b>すでに</b>他部門の第二次試験に合格している者」が条件です。衛生工学と総監を同じ年度に出願する場合、その時点では合格していないので免除は効かず、総監側でも選択科目を受けることになります。筆記は必須科目と他部門・総監の選択科目が別日程に分かれているので、二日間の勝負です。出願方法の細部は令和9年度の受験申込み案内で確認してください。</p></div>'));
   return w;
 }
+/* ---------- taisaku ---------- */
+function taiView(){
+  var w=document.createElement('div');
+  function card(h){ var c=el('<div class="card"></div>'); c.innerHTML=h; w.appendChild(c); return c; }
+  function rows(title,sub,list){
+    var c=el('<div class="card"></div>');
+    c.appendChild(el('<div class="ky"><b>'+title+'</b><em>'+sub+'</em></div>'));
+    var t=el('<div class="qa"></div>');
+    list.forEach(function(r){
+      t.appendChild(el('<div class="qarow"><div class="q1">'+r[0]+'</div><div class="q2">'+r[1]+'</div><div class="q3">'+r[2]+'</div></div>'));
+    });
+    c.appendChild(t); w.appendChild(c);
+  }
+  w.appendChild(el('<h2>対策の定石</h2>'));
+  w.appendChild(el('<p class="lead">答案の作り方、設問の型と評価項目の対応、落ちる原因。衛生工学（選択科目）と総監の両方をまとめています。</p>'));
+
+  w.appendChild(el('<h3>1. 書く前に決める</h3>'));
+  card('<p style="margin:0 0 10px"><b>書きながら考えない。</b>これが全部門に共通する最大の原則です。手順は3つ。</p>'
+   +'<ul class="st"><li><b>骨子を先に作る</b>　問題 → 分析 → 課題 → 方策 → 新たなリスク → 対策。この流れを箇条で書き出してから本文に入る。</li>'
+   +'<li><b>レイアウトを決める</b>　答案用紙のどこに何行使うかを先に割り振る。構成を考えながら書くと、必ずどこかが膨らんでどこかが潰れる。</li>'
+   +'<li><b>見出しは問題文の言葉を流用する</b>　採点者はキーワードを探して採点していると考えてよい。探す手間をかけさせない。</li></ul>'
+   +'<div class="note" style="margin-top:12px">採点の三本柱は<b>内容の妥当性・題意への適合・読みやすさ</b>。内容が多少薄くても、題意に合っていて読みやすければ評価は上がる。逆に内容が濃くても題意を外せば終わり。</div>');
+
+  w.appendChild(el('<h3>2. 設問の型と評価項目</h3>'));
+  w.appendChild(el('<p class="lead">設問ごとに測られている能力が違います。どの能力を見せる枠なのかを取り違えると、中身が良くても点になりません。</p>'));
+  rows('総監 必須科目 記述式（Ⅰ-2）','令和6〜8年度で固定',[
+   ['(1) 1枚','事業や組織の名称・目的・成果物、現状の取組1つと問題点','事実の整理'],
+   ['(2) 各1枚×2','5年以内に導入できる施策を2つ。内容と根拠／期待効果／<b>総監の視点からの課題（5管理のうち2つ以上、分野名を明記）</b>','全体最適化・トレードオフ'],
+   ['(3) 各1枚×2','事業の枠を超えて我が国が取るべき施策を2つ。施策／有効性と実現性／最大の障害と克服策','俯瞰的視点']]);
+  rows('衛生工学 必須科目（問題Ⅰ）','3枚・2時間・40点',[
+   ['設問1','多面的な観点から課題を抽出し分析（「3つ」と指定されることが多い）','問題解決'],
+   ['設問2','最重要課題を1つ選び、複数の解決策','問題解決'],
+   ['設問3','<b>解決策すべてに共通して</b>新たに生じるリスクと対策','評価'],
+   ['設問4','技術者倫理と社会の持続可能性の観点からの要件・留意点','技術者倫理']]);
+  rows('選択科目（問題Ⅱ）','Ⅱ-1は1枚10点／Ⅱ-2は2枚20点',[
+   ['Ⅱ-1','意見ではなく<b>知識</b>。工法を並べるのではなく、考え方ごとに整理して体系性を示す','専門的学識'],
+   ['Ⅱ-2 設問1','調査・検討すべき事項。項目と内容を分けて書く','専門的学識'],
+   ['Ⅱ-2 設問2','業務の手順と留意点・工夫点。品質・コスト・納期のバランスと資源配分','マネジメント'],
+   ['Ⅱ-2 設問3','関係者との調整方策＝<b>利害が異なる相手が納得しうる技術的な中庸案そのもの</b>','リーダーシップ']]);
+  rows('選択科目（問題Ⅲ）','3枚・30点',[
+   ['設問1〜3','問題Ⅰの設問1〜3と同じ型（設問4はない）','問題解決・評価'],
+   ['Ⅰとの違い','Ⅰは部門全体の広い社会テーマ。Ⅲは<b>選択科目ならではの切り口</b>が要る。同じ災害テーマでも科目が変われば論点が変わる','専門的学識']]);
+
+  w.appendChild(el('<h3>3. 時間配分</h3>'));
+  card('<dl class="kv2">'
+   +'<dt>衛生工学 午前</dt><dd>問題Ⅰ　2時間・3枚</dd>'
+   +'<dt>衛生工学 午後</dt><dd>Ⅱ＋Ⅲ　3時間30分・6枚。配分はⅡ-1に30分、Ⅱ-2に60分、Ⅲに90分（答案1枚あたり30分）</dd>'
+   +'<dt>解く順番</dt><dd>Ⅱ-2 → Ⅱ-1 → Ⅲ。Ⅱ-2は配点が大きく考える時間が要るので先に。Ⅱ-1は知識の整理なので後回しでも対応できる</dd>'
+   +'<dt>総監 択一</dt><dd>2時間・40問。1問3分</dd>'
+   +'<dt>総監 記述</dt><dd>3時間30分・5枚。答案は6割程度の記入でも可で、図表も使える</dd></dl>');
+
+  w.appendChild(el('<h3>4. 落ちる書き方</h3>'));
+  card('<ul class="st">'
+   +'<li><b>設問3で残留リスクを書く</b>　問われているのは解決策を実行したことで<u>新たに生まれる</u>二次リスク。しかも個別の解決策ごとではなく、<u>全解決策に共通する</u>もの。最も多い事故。</li>'
+   +'<li><b>Ⅱ-2設問3で「説明のしかた」を書く</b>　それはコミュニケーションであってリーダーシップではない。書くのは技術的な中庸案そのもの。</li>'
+   +'<li><b>Ⅱ-1で意見を書く</b>　知識を問う枠に「どう思うか」を書いても点にならない。</li>'
+   +'<li><b>問題文の条件を外す</b>　課題の数、分野の指定、対象の限定。総監の「2つ以上の管理分野を含め、分野名を明記」は外すと即失点。</li>'
+   +'<li><b>白書の記述をそのまま書く</b>　施策の説明だけで、現場での実現上の課題が書けていない答案になる。</li>'
+   +'<li><b>構成を書きながら考える</b>　前半が膨らみ、後半が痩せる。</li>'
+   +'<li><b>技術の高度さだけを書く</b>　利害関係者も制約条件も出てこない答案は、応用能力の証明にならない。</li></ul>');
+
+  w.appendChild(el('<h3>5. 総監の武器は「全体最適化」</h3>'));
+  card('<p style="margin:0 0 10px">5つの管理を横並びに満遍なく書くのは総監の答案ではありません。<b>最重要管理項目を1つ決め、他の管理は「ゼロではないが必要な水準」まで落として、空いたリソースを重点項目に回す</b>。これが総合技術監理です。</p>'
+   +'<p style="margin:0">災害復旧工事で工期を最優先するなら、他の管理をどこまで下げられるのか。どこから下げすぎると全体が崩れるのか。その見極めと、下げたことによるトレードオフの明示が答案の核になります。</p>');
+  card('<h3 style="margin-top:0">択一の進め方</h3>'
+   +'<p style="margin:0 0 10px">知識問題なので暗記が基本。キーワード集には解説が付いていないので、<b>キーワードを抜き出して自分で用語集を作る</b>のが王道とされています。</p>'
+   +'<ul class="st"><li><b>概要版</b>　まず全キーワードを数行の解説で網羅する。粗くてよい、抜けを作らないことを優先</li>'
+   +'<li><b>詳細版</b>　応用例を含めて情報量を3〜4倍に</li>'
+   +'<li><b>拡張版</b>　派生用語を足す</li></ul>'
+   +'<div class="note" style="margin-top:12px">このアプリの<b>ドリル</b>と<b>頻出分析</b>は、この用語集づくりの代わりに使えます。中分類別に回して、出題数の多い枠から潰すのが早い。</div>');
+  card('<h3 style="margin-top:0">記述の準備は3ステップ</h3>'
+   +'<ul class="st"><li>いま携わっている業務の<b>生産体制</b>（業務内容と実施体制）を整理する</li>'
+   +'<li>その体制の<b>改善余地</b>を、事業継続リスクの低減という視点から考える</li>'
+   +'<li>改善を阻む<b>障害</b>（人・モノ・カネ）と対応策を考える</li></ul>'
+   +'<p style="margin:10px 0 0;font-size:13.5px;color:var(--ink-2)">テーマが何であれ、この3つが整理できていれば(1)(2)の素材になります。テーマは毎年変わりますが、自分の現場は変わりません。</p>');
+
+  w.appendChild(el('<h3>6. 出願（4月）がいちばん重い</h3>'));
+  card('<p style="margin:0 0 10px"><b>720字の小論文が口頭試験の合否を分けます。</b>遅くとも4月初旬には書き上げておくべき、というのが定説です。</p>'
+   +'<dl class="kv2"><dt>構成</dt><dd>業務概要 → 立場・役割 → 問題解決過程（問題→分析→解決の方向性→実現上の制限→具体策）→ 成果</dd>'
+   +'<dt>選ぶ事例</dt><dd>専門技術の工夫だけでなく、<b>利害関係者の調整があり、工期・予算・人員の制約がある現場密着型</b>のもの。技術の高度さだけを書いてステークホルダーが一人も出てこない小論文は通らない</dd>'
+   +'<dt>経歴票</dt><dd>5行。空白期間を作らない（歯抜けにするくらいなら古い部分を省く）。「試験」「測定」「補助」だけの書き方は単純労務と解釈される恐れがある。「設計および指導」のように主体性がわかる書き方に</dd>'
+   +'<dt>保存</dt><dd>提出したPDFは必ず手元に残す。口頭試験はこの書類をもとに進む</dd>'
+   +'<dt>併願</dt><dd>申込書を2通作り、同一封筒に入れる</dd></dl>');
+
+  w.appendChild(el('<h3>7. 口頭試験</h3>'));
+  card('<p style="margin:0 0 10px">20分で6つのコンピテンシーを確認するので、<b>1項目あたり3分</b>。回答は短く簡潔に。長く粘るより、わからなければ早めに「勉強します」と言うほうが傷が浅い。</p>'
+   +'<div class="kv2"><dt>総監の配点</dt><dd>経歴及び応用能力60点＋体系的専門知識40点。各6割以上。経歴説明では<b>専門技術力ではなく管理技術力がどう向上したか</b>を語る</dd></div>');
+  card('<h3 style="margin-top:0">落ちる原因</h3>'
+   +'<ul class="st"><li><b>リーダーシップを「主導・牽引」と誤解する</b>（最多）。正しくは利害調整の中庸案の提案</li>'
+   +'<li>小論文の技術的妥当性が疑われると、業務遂行能力がまとめて不合格になりうる</li>'
+   +'<li>マネジメントで節約の話ばかりして<b>配分</b>の話が出てこない。力を入れたところと抑えたところをセットで答える</li>'
+   +'<li>回答が長い。質問の意図を取り違える</li>'
+   +'<li>試験官と議論する</li>'
+   +'<li>倫理の質問で「会社を辞める」「マスコミに通報する」と答える</li></ul>');
+
+  w.appendChild(el('<h3>8. 年間の流れ</h3>'));
+  card('<dl class="kv2">'
+   +'<dt>3月下旬</dt><dd>受験申込書類の配布開始</dd>'
+   +'<dt>4月上旬</dt><dd><b>720字小論文を完成させる</b>。出願受付開始</dd>'
+   +'<dt>4月中旬</dt><dd>出願締切（郵送は消印有効、Webは数日早い）</dd>'
+   +'<dt>7月</dt><dd>海の日を含む3連休で筆記。<b>総監の必須科目が初日、他部門と総監の選択科目が2日目</b></dd>'
+   +'<dt>11月上旬</dt><dd>筆記合格発表</dd>'
+   +'<dt>12月〜1月</dt><dd>口頭試験</dd>'
+   +'<dt>3月中旬</dt><dd>最終合格発表</dd></dl>'
+   +'<p class="muted" style="margin:10px 0 0">令和8年度の実績をもとにした見込みです。令和9年度の確定日程は受験申込み案内で確認してください。</p>');
+
+  w.appendChild(el('<div class="note" style="margin-top:22px">このページは、技術士受験支援サイト <b>SUKIYAKI塾（APEC-semi）</b> の二次試験対策ページを読んで要点を整理したものです。原文ではありません。元のページには部門別の出題予想や体験記も載っています。<br><a href="https://www.pejp.net/proffessional-engineer-examination/" target="_blank" rel="noopener" style="color:var(--accent)">www.pejp.net</a></div>'));
+  return w;
+}
 /* ---------- home ---------- */
 function homeView(){
   var w=document.createElement('div');
@@ -520,7 +640,7 @@ function render(){
   marknav();
   var m=document.getElementById('main'); m.innerHTML='';
   var v = tab==='home'?homeView(): tab==='drill'?drillView(): tab==='map'?mapView():
-          tab==='freq'?freqView(): tab==='kj'?kjView(): tab==='pred'?predView(): findView();
+          tab==='freq'?freqView(): tab==='kj'?kjView(): tab==='tai'?taiView(): tab==='pred'?predView(): findView();
   m.appendChild(v);
 }
 buildList(); render();
